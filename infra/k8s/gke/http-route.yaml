@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: witty-jang-781efb8bb5-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-southeast-2-backstractelb-cbbb6e-coll-61f1605999f24a4a945f7948cf5fd5ae
+      backendRefs:
+        - name: witty-jang-781efb8bb5-srv
+          port: 80
